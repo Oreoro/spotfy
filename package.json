@@ -1,8 +1,30 @@
 {
-      "name": "music-player",
+      "name": "spotfy",
       "version": "0.1.0",
       "private": true,
       "type": "module",
+      "description": "A local music player powered by yt-dlp: instant streaming, live radio, podcasts, lyrics and a personalized home page.",
+      "license": "MIT",
+      "repository": {
+            "type": "git",
+            "url": "https://github.com/Oreoro/spotfy.git"
+      },
+      "homepage": "https://github.com/Oreoro/spotfy#readme",
+      "bugs": {
+            "url": "https://github.com/Oreoro/spotfy/issues"
+      },
+      "engines": {
+            "node": ">=18"
+      },
+      "keywords": [
+            "music-player",
+            "yt-dlp",
+            "youtube",
+            "podcasts",
+            "react",
+            "vite",
+            "express"
+      ],
       "dependencies": {
             "@radix-ui/react-accordion": "^1.2.3",
             "@radix-ui/react-alert-dialog": "^1.1.6",
@@ -68,6 +90,7 @@
             "build": "tsc --noEmit && vite build",
             "start": "SERVE_STATIC=1 PORT=4173 node server/index.mjs",
             "typecheck": "tsc --noEmit",
+            "test": "node --test test/",
             "verify": "node scripts/verify.mjs"
       }
 }

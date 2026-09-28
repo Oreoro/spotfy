@@ -1,4 +1,12 @@
-# Music Player
+# spotfy
+
+![CI](https://github.com/Oreoro/spotfy/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)
+![React](https://img.shields.io/badge/React-18.3-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-6-blue.svg)
+![Vite](https://img.shields.io/badge/Vite-6.3-646CFF.svg)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-38bdf8.svg)
 
 ![App Demo](./image.png)
 
@@ -6,10 +14,7 @@ A local music player web app. Search, playlists and audio all come from YouTube,
 resolved by a **yt-dlp process running on your own machine** — there is no API
 key, no account and no third-party service in the loop.
 
-![React](https://img.shields.io/badge/React-18.3-blue.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-6-blue.svg)
-![Vite](https://img.shields.io/badge/Vite-6.3-646CFF.svg)
-![Tailwind](https://img.shields.io/badge/Tailwind-4-38bdf8.svg)
+> **Docs:** [Architecture](docs/ARCHITECTURE.md) · [API reference](docs/API.md) · [Contributing](CONTRIBUTING.md)
 
 ## ✨ Features
 
@@ -89,17 +94,21 @@ so there is no proxy or CORS step to get wrong.
 
 ### Verifying a change
 
-With the dev server running:
-
 ```bash
-npm run verify
+npm run typecheck   # tsc --noEmit
+npm test            # unit tests for the server logic
+npm run verify      # full browser suite (needs a running server)
 ```
 
-This drives a real browser through playback, pause/resume, seeking, liking,
-search, the queue and media-session metadata, then exercises the streaming
-backend (live transcode, prefetch, offline download, cache stats). It fails on
-any console error. Run it against production too with
-`BASE=http://127.0.0.1:4173 npm run verify`.
+`npm run verify` drives a real browser through playback, pause/resume, seeking,
+liking, search, the queue, lyrics, downloads, discovery and media-session
+metadata, then exercises the streaming backend (live transcode, prefetch,
+offline download, cache stats). It fails on any console error. Run it against
+production with `BASE=http://127.0.0.1:4173 npm run verify`.
+
+CI runs typecheck, tests and the build on every push (`.github/workflows/ci.yml`);
+the network-bound browser suite runs nightly and on demand
+(`.github/workflows/e2e.yml`).
 
 ## 📁 Project Structure
 
@@ -113,6 +122,7 @@ src/
 │   ├── library.tsx        # liked songs, collections, backend health
 │   ├── discovery.ts       # taste profile, rotating pool, home shelves
 │   ├── browse.ts          # shelf fetching + debounced search
+│   ├── navigation.ts      # cross-view navigation event bus
 │   ├── api.ts             # typed fetch wrappers
 │   ├── layout.ts          # shared shell offsets and grid classes
 │   ├── format.ts          # duration/count formatting
@@ -123,7 +133,12 @@ src/
 server/
 ├── index.mjs              # Express routes, HTTP range streaming
 ├── ytdlp.mjs              # yt-dlp resolution, search, playlist, download
+├── lyrics.mjs             # LRCLIB lookup + cache
 └── config.mjs             # PORT / HOST / media dir
+
+test/server.test.mjs       # unit tests (node --test)
+scripts/verify.mjs         # end-to-end browser suite
+docs/                      # architecture + API reference
 ```
 
 ## 🔧 How playback works

@@ -327,7 +327,7 @@ export function PlayerProvider({
   useEffect(() => {
     document.title = current
       ? `${isPlaying ? '▶ ' : '❚❚ '}${current.title} · ${current.artist}`
-      : 'Music Player';
+      : 'spotfy';
   }, [current, isPlaying]);
 
   /** Points the element at `tracks[next]` and starts playing it. */
@@ -645,7 +645,7 @@ export function PlayerProvider({
     ms.metadata = new MediaMetadata({
       title: current.title,
       artist: current.artist,
-      album: nowPlayingCollection?.title ?? 'Music Player',
+      album: nowPlayingCollection?.title ?? 'spotfy',
       artwork: current.thumbnail
         ? [{ src: current.thumbnail, sizes: '512x512', type: 'image/jpeg' }]
         : [],
